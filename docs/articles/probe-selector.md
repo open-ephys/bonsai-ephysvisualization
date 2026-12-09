@@ -1,3 +1,8 @@
+---
+uid: ephysvis-probe-selector
+title: Probe Selector
+---
+
 # Probe Selector
 
 The [ImGuiProbeSelector](xref:OpenEphys.EphysVisualization.Design.ImGuiProbeSelector) draws a probe described by a [ProbeInterface](https://probeinterface.readthedocs.io/) file. It shows the probe's outline and contacts in two views: a minimap of the whole probe with a selectable region, and a zoomed view of that region in which contacts can be selected and distances measured.
