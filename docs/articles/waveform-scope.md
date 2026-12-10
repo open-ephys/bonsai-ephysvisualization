@@ -288,7 +288,25 @@ With one channel, the viewer always shows it expanded, and it cannot be collapse
 
 ## Heatmap
 
-The heatmap draws each channel's row as a strip of color instead of a trace, which brings out activity spread across many channels. H, or the Heatmap checkbox, switches to it and back. In the heatmap, Color replaces Range in the control panel, and its bar also sets the threshold below which magnitudes are drawn black (see Color in [Control panel](#control-panel)). The heatmap has its own range, separate from the traces' range, because it usually reads best at a much smaller one. Double-click a row to read it as a trace at the traces' range, and double-click again to return.
+The heatmap draws each channel's row as a strip of color instead of a trace, which brings out activity spread across many channels. H, or the Heatmap checkbox, switches to it and back. In the heatmap, Color replaces Range in the control panel, and its bar also sets the threshold below which magnitudes are drawn black (see Color in [Control panel](#control-panel)). The heatmap has its own range, separate from the traces' range, because it usually reads best at a much smaller one: a smaller range raises the contrast, so that spikes reach the bright ends of the colormap and smaller activity becomes visible. Double-click a row to read it as a trace at the traces' range, and double-click again to return.
+
+Compared to traces, the heatmap:
+
+- Fits every channel in the plot at once, a row or two of pixels each, without the rows overlapping.
+- Shows the size of the signal as brightness, so large activity stands out at a glance.
+- Turns activity that spans many neighboring channels into a single shape, which reads as a picture of activity along a probe when the rows are ordered by depth.
+
+This makes it suited to seeing which channels are active, and when; to telling activity on a few channels apart from artifacts and noise that reach every channel at once, which show as a band down every row; and to spotting channels unlike the rest, such as dead, noisy or offset ones ([](#fig-heatmap-still)).
+
+^^^
+![64 channels as a heatmap](~/images/waveform-scope/heatmap.png){#fig-heatmap-still}
+^^^ 64 channels of a headstage as a heatmap, fitted to the plot. Spikes on channels 26 to 34 show as bright marks.
+
+Raising the threshold until it is just above the noise turns the background black, leaving only the spikes, each a short mark in its channel's row. The heatmap then reads as a raster plot of the spiking on every channel ([](#fig-heatmap-raster)).
+
+^^^
+![The heatmap with its threshold above the noise](~/images/waveform-scope/heatmap-raster.png){#fig-heatmap-raster}
+^^^ The same heatmap with its threshold raised to 65 a.u., just above the noise, so that only the spikes keep their color.
 
 [](#fig-heatmap) uses the range and threshold to bring out the spikes in the heatmap.
 
@@ -317,7 +335,9 @@ When a pixel column is drawn from several samples, a cursor reads their minimum 
 ![Cursors on an expanded channel](~/images/waveform-scope/npx2_cursors.png){#fig-cursors}
 ^^^ Four cursors sit on successive spikes of channel 57, expanded, each measured from C0, the reference. C2 is the active cursor.
 
-[](#fig-cursors-video) places cursors on the spikes of one channel and steps them onto their troughs.
+In [](#fig-cursors), the display is paused with channel 57 expanded at a 0.25 s timebase. C0 sits on the trough of a spike, and C1 to C3 on the troughs of the next three. The dimension lines above the plot, and the dt column of the cursor table, give each spike's time after C0's: 45.3, 62.9 and 78.9 ms. Beside each, 1/dt gives the rate that interval stands for. At this timebase each pixel column is drawn from several samples, so each cursor reads two values, the minimum and maximum of its column: C0 reads −225 and −56.9, and the trough is the minimum, −225. For the same reason, dy min and dy max give each cursor's difference from C0 as a range rather than one value.
+
+[](#fig-cursors-video) places cursors on the spikes of one channel, then zooms in until each cursor reads a single sample and steps it onto a trough.
 
 ^^^
 <video id="fig-cursors-video" controls preload="metadata" src="../images/waveform-scope/npx2_cursors.webm"></video>
