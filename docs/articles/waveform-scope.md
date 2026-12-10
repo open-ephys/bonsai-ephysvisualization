@@ -26,12 +26,12 @@ Every control has a tooltip, shown when the pointer rests on it for a moment, sa
 The WaveformScope is divided into three parts ([](#fig-window)).
 
 ^^^
-![The WaveformScope window with its parts numbered](~/images/waveform-scope/window.png){#fig-window}
-^^^ The window shows 64 channels of a NeuropixelsV2 recording at a 1 s timebase, fitted to the plot. Its numbers match those in the list below.
+![The WaveformScope window with its three parts outlined and named](~/images/waveform-scope/window.png){#fig-window}
+^^^ The window shows 64 channels of a NeuropixelsV2 recording at a 1 s timebase, fitted to the plot.
 
-1. The plot shows each channel as a trace, or as a row of color in the heatmap, against time (see [Plot](#plot)).
-1. The control panel shows and sets the display settings (see [Control panel](#control-panel)).
-1. Pause holds the display still, and the record bar under it shows how much recent signal there is to look back through (see [Pause and the record bar](#pause-and-the-record-bar)).
+- The plot shows each channel as a trace, or as a row of color in the heatmap, against time (see [Plot](#plot)).
+- The control panel shows and sets the display settings (see [Control panel](#control-panel)).
+- In the pause and record bar, Pause holds the display still, and the record bar under it shows how much recent signal there is to look back through (see [Pause and the record bar](#pause-and-the-record-bar)).
 
 The NeuropixelsV2 recording in the figures and videos on this page is of area CA1 of mouse hippocampus, recorded with a quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0), converted to microvolts and high-pass filtered at 300 Hz.
 
@@ -40,8 +40,8 @@ The NeuropixelsV2 recording in the figures and videos on this page is of area CA
 What is drawn in and around the plot in every view is described below, grouped by what it tells you ([](#fig-paused)). The expanded channel and the heatmap have sections of their own, [Expanded channel](#expanded-channel) and [Heatmap](#heatmap).
 
 ^^^
-![The plot, paused, with its parts numbered](~/images/waveform-scope/npx2_plot-paused.png){#fig-paused}
-^^^ The view is paused just after the sweep cursor passed the middle of the plot. Channels 52, 63 and 65 are hidden, so their labels are dimmed and their rows are empty. Channel 57 is selected, so its label is boxed and a band lies behind its row, and the pointer rests on channel 55, so its label is filled and the readout gives its values. Its numbers match those in the tables below.
+![The plot, paused](~/images/waveform-scope/npx2_plot-paused.png){#fig-paused}
+^^^ The view is paused just after the sweep cursor passed the middle of the plot. Channels 52, 63 and 65 are hidden, so their labels are dimmed and their rows are empty. Channel 57 is selected, so its label is boxed and a band lies behind its row, and the pointer rests on channel 55, so its label is filled and the readout gives its values.
 
 #### Live and paused
 
@@ -49,11 +49,11 @@ When the display is live, new samples are written across the plot from left to r
 
 | Element | Description |
 |---|---|
-| 1. Time labels | The time labels run above the plot. For live data, they show the time since the start of the sweep. When the display is paused, they show the time before the moment of pausing. |
-| 2. Sweep cursor | The sweep cursor is a yellow line. For live data, it marks where new samples are being written. When the display is paused, it marks where the display stopped. It is hidden while a sweep is too fast to follow, when the last whole sweep is shown instead (see [How the display is drawn](#how-the-display-is-drawn)). |
-| 3. Frozen tail shading | When the display is paused, the part of the plot right of the sweep cursor, which shows the previous sweep, is darkened. |
-| 4. Time scroll bar | The time scroll bar below the plot shows where the screen sits in the record. While the display is paused, it can be dragged to move through time. |
-| 5. Divisions | Dim dotted lines divide the plot into ten divisions of time across it and, on an expanded channel, ten divisions of amplitude down it. |
+| Time labels | The time labels run above the plot. For live data, they show the time since the start of the sweep. When the display is paused, they show the time before the moment of pausing. |
+| Sweep cursor | The sweep cursor is a yellow line. For live data, it marks where new samples are being written. When the display is paused, it marks where the display stopped. It is hidden while a sweep is too fast to follow, when the last whole sweep is shown instead (see [How the display is drawn](#how-the-display-is-drawn)). |
+| Frozen tail shading | When the display is paused, the part of the plot right of the sweep cursor, which shows the previous sweep, is darkened. |
+| Time scroll bar | The time scroll bar below the plot shows where the screen sits in the record. While the display is paused, it can be dragged to move through time. |
+| Divisions | Dim dotted lines divide the plot into ten divisions of time across it and, on an expanded channel, ten divisions of amplitude down it. |
 
 #### Channels
 
@@ -61,31 +61,31 @@ Each channel has a row, labeled on its left. A channel can be hidden, selected f
 
 | Element | Description |
 |---|---|
-| 6. Channel labels | The channel labels run down the left of the plot. The labels of hidden channels are dimmed ([](#fig-paused)). The hovered channel's label is filled in its trace color, and the label of the channel the cursors read is filled the same way and boxed. On rows shorter than the text, only every 2nd, 5th or 10th channel is labeled, but the hovered channel and the one the cursors read always are. |
-| 7. Readout | While the pointer is over a channel, the readout in the lower right shows the channel, the time, and the amplitude at the pointer. The channel is left out while a channel is expanded, since it is named in the top left. |
+| Channel labels | The channel labels run down the left of the plot. The labels of hidden channels are dimmed ([](#fig-paused)). The hovered channel's label is filled in its trace color, and the label of the channel the cursors read is filled the same way and boxed. On rows shorter than the text, only every 2nd, 5th or 10th channel is labeled, but the hovered channel and the one the cursors read always are. |
+| Readout | While the pointer is over a channel, the readout in the lower right shows the channel, the time, and the amplitude at the pointer. The channel is left out while a channel is expanded, since it is named in the top left. |
 
 #### Maximize
 
-The maximize button (8 in [](#fig-paused)), in the plot's top right corner and faint until hovered, gives the plot the whole window, hiding the control panel. While the plot is maximized, the button shows the restore glyph, which brings the layout back. M does the same.
+The maximize button, in the plot's top right corner and faint until hovered, gives the plot the whole window, hiding the control panel. While the plot is maximized, the button shows the restore glyph, which brings the layout back. M does the same.
 
 ### Control panel
 
 The control panel is the row of controls under the plot ([](#fig-control-panel)). Each control shows and sets one of the node's display settings.
 
 ^^^
-![WaveformScope control panel with numbered controls](~/images/waveform-scope/control-strip.png){#fig-control-panel}
-^^^ The control panel is shown in trace view, with color groups of 10 channels. Its numbers match those in the table below.
+![WaveformScope control panel](~/images/waveform-scope/control-strip.png){#fig-control-panel}
+^^^ The control panel is shown in trace view, with color groups of 10 channels. Its controls are described left-to-right in the table below.
 
 | Control | Description |
 |---|---|
-| 1. Collapse arrow | The arrow folds the control panel away, or brings it back. |
-| 2. Timebase | Timebase sets the seconds the plot spans, so that one viewer can show signals on very different timescales: from milliseconds, for the shape of a spike or a fast signal, to many seconds, for slow rhythms and how activity changes over time. Type a value, or pick a preset from the arrow. While the display is paused, only the presets the record can fill are offered. |
-| 3. Chan. Height | Chan. Height sets the height of each channel's row, in pixels. It is never less than the fit height, at which every channel just fills the plot's height (or 1 px, if there are more channels than pixels), and anything that would set it lower sets the fit height instead. The − and + buttons, like Ctrl+Wheel, go to the next lower or higher multiple of 5 px. Fit keeps the height at the fit height, following the window as it is resized, and disables the box; F turns it on or off. Ctrl+Wheel and Ctrl+Drag still change the height, which turns Fit off. |
-| 4. Range | Range sets the amplitude one channel's row spans, in the units the node's Scale and Offset give. Type a value, or pick a preset from the arrow. The presets step 1, 2.5, 5, 10 through the decades around the current range, so they suit data of any size. Range and Chan. Height together set how tall a waveform is drawn: a row always spans the range, however tall it is, so a taller row magnifies the waveforms as well as spreading them apart. To magnify the waveforms while keeping as many channels on screen, make the range smaller instead. |
-| 4. Color | While the heatmap is drawn, Color replaces Range in the same place, so the two share a number. An expanded channel is drawn as a trace, so it shows Range even with the heatmap on. Color's bar shows both halves of the colormap, positive above and negative below, and runs from 0 up to the range box at its right end, which works as Range does in trace view. The heatmap keeps a range of its own, so switching between the views restores each one's range. Drag anywhere on the bar to set the threshold, whose value follows the handle: magnitudes at or below it are drawn black, and those above it keep their usual color. |
-| 5. Palette | Palette sets the colors of the traces while they are not in color groups: Open Ephys GUI; Glasbey, colors chosen to be told apart, the ones color groups take; or Custom, one color for every trace, picked from the swatch it adds. |
-| 6. Color Groups | When Color Groups is checked, consecutive channels share a color in groups of the given size ([](#fig-color-groups)). The − and + buttons step the size. The groups take their colors from a palette of their own, chosen to tell groups apart, whatever Palette is set to. A size at least the channel count draws every channel in one color. Groups show at a glance which channels belong together, even in a crowded plot: for example, the four channels of each tetrode with a size of 4, the two of each stereotrode with 2, or the channels of each shank of a silicon probe with the shank's channel count. The groups follow the order of the input's rows, so channels share a color only if they are consecutive there, and every group has the same size. |
-| 7. Heatmap, Cursors, Clipping | These are three checkboxes in one column. Heatmap, key H, draws each channel as a row of color instead of a trace (see [Heatmap](#heatmap)). Cursors, key C, shows or hides the cursors and the cursor table. Clipping, on by default, shows or hides the clipping warning: CLIPPING and the flashing labels (see [Clipping](#clipping)). |
+| Collapse arrow | The arrow folds the control panel away, or brings it back. |
+| Timebase | Timebase sets the seconds the plot spans, so that one viewer can show signals on very different timescales: from milliseconds, for the shape of a spike or a fast signal, to many seconds, for slow rhythms and how activity changes over time. Type a value, or pick a preset from the arrow. While the display is paused, only the presets the record can fill are offered. |
+| Chan. Height | Chan. Height sets the height of each channel's row, in pixels. It is never less than the fit height, at which every channel just fills the plot's height (or 1 px, if there are more channels than pixels), and anything that would set it lower sets the fit height instead. The − and + buttons, like Ctrl+Wheel, go to the next lower or higher multiple of 5 px. Fit keeps the height at the fit height, following the window as it is resized, and disables the box; F turns it on or off. Ctrl+Wheel and Ctrl+Drag still change the height, which turns Fit off. |
+| Range<br>(trace view) | Range sets the amplitude one channel's row spans, in the units the node's Scale and Offset give. Type a value, or pick a preset from the arrow. The presets step 1, 2.5, 5, 10 through the decades around the current range, so they suit data of any size. Range and Chan. Height together set how tall a waveform is drawn: a row always spans the range, however tall it is, so a taller row magnifies the waveforms as well as spreading them apart. To magnify the waveforms while keeping as many channels on screen, make the range smaller instead. |
+| Color<br>(heat map view) | While the heatmap is drawn, Color replaces Range in the same place. An expanded channel is drawn as a trace, so it shows Range even with the heatmap on. Color's bar shows both halves of the colormap, positive above and negative below, and runs from 0 up to the range box at its right end, which works as Range does in trace view. The heatmap keeps a range of its own, so switching between the views restores each one's range. Drag anywhere on the bar to set the threshold, whose value follows the handle: magnitudes at or below it are drawn black, and those above it keep their usual color. |
+| Palette | Palette sets the colors of the traces while they are not in color groups: Open Ephys GUI; Glasbey, colors chosen to be told apart, the ones color groups take; or Custom, one color for every trace, picked from the swatch it adds. |
+| Color Groups | When Color Groups is checked, consecutive channels share a color in groups of the given size ([](#fig-color-groups)). The − and + buttons step the size. The groups take their colors from a palette of their own, chosen to tell groups apart, whatever Palette is set to. A size at least the channel count draws every channel in one color. Groups show at a glance which channels belong together, even in a crowded plot: for example, the four channels of each tetrode with a size of 4, the two of each stereotrode with 2, or the channels of each shank of a silicon probe with the shank's channel count. The groups follow the order of the input's rows, so channels share a color only if they are consecutive there, and every group has the same size. |
+| Heatmap, Cursors, Clipping | Heatmap, key H, draws each channel as a row of color instead of a trace (see [Heatmap](#heatmap)). Cursors, key C, shows or hides the cursors and the cursor table. Clipping, on by default, shows or hides the clipping warning: CLIPPING and the flashing labels (see [Clipping](#clipping)). |
 
 ^^^
 ![Traces in color groups](~/images/waveform-scope/npx2_color-groups.png){#fig-color-groups}
@@ -310,7 +310,7 @@ When a pixel column is drawn from several samples, a cursor reads their minimum 
 
 ^^^
 ![Cursors on an expanded channel](~/images/waveform-scope/npx2_cursors.png){#fig-cursors}
-^^^ Four cursors sit on successive spikes of channel 57, expanded, each measured from C0, the reference. C2 is the active cursor. Its numbers match those in the table below.
+^^^ Four cursors sit on successive spikes of channel 57, expanded, each measured from C0, the reference. C2 is the active cursor.
 
 [](#fig-cursors-video) places cursors on the spikes of one channel and steps them onto their troughs.
 
@@ -320,36 +320,36 @@ When a pixel column is drawn from several samples, a cursor reads their minimum 
 
 | Element | Description |
 |---|---|
-| 1. C0 to C3 | There can be up to four cursors, C0 to C3. C0 is always present while cursors are shown, and the others are added from the cursor table or with +. Dragging a cursor's line moves it, snapping to the pixel under the pointer. |
-| 2. Reference | The reference is the cursor the others are measured from, C0 to begin with. It is drawn as a solid line with a filled time label, where the others are dotted and outlined. Clicking a cursor's time label makes it the reference. The reference cannot be removed. |
-| 3. Active cursor | The active cursor is the one the Left and Right keys move, one pixel column at a time, or ten with Shift. A pixel column is one sample once the view is zoomed in to a sample per pixel, so a cursor can be stepped onto the tip of a spike. The active cursor is the one last dragged, picked by clicking its time label or its row in the cursor table, or added. Its row in the cursor table is highlighted, and where there is more than one cursor its line is drawn heavier. Removing the active cursor makes the reference active. |
-| 4. Time labels | Each cursor's time label sits in the row of time labels, over any it would collide with, and gives the cursor's name and time. Clicking it makes that cursor the reference and the active cursor; where labels overlap, the one on top takes the click. |
-| 5. Dimensions | Near the top of the plot, each cursor has a dimension line from the reference to it, with an arrowhead at the cursor. The line is broken around the time between them and its inverse in Hz, which sit on a dark fill so that they read over lines and graticules. |
-| 6. Markers and values | Where each cursor crosses the selected channel's trace, markers show the maximum above and the minimum below of what the pixel there is drawn from, or the single sample when the pixel holds one. In the heatmap there is no marker, and the one value the color shows is labeled level with the middle of the row. |
-| 7. Selected channel | The cursors read the selected channel, which is chosen by clicking its trace or label, or with Q and E. Its label is boxed, and a faint band lies behind its row; in the heatmap, which would cover the band, white lines lie just above and below the row instead. With none selected, turning the cursors on or pressing X selects the first shown channel in view. Escape clears the selection, as does hiding the channel. With a channel expanded, its name is given in the top left of the plot. |
-| 8. Cursor table | The cursor table, in the lower left of the plot, gives each cursor's readings in numbers (see [Cursor table](#cursor-table)). |
+| C0 to C3 | There can be up to four cursors, C0 to C3. C0 is always present while cursors are shown, and the others are added from the cursor table or with +. Dragging a cursor's line moves it, snapping to the pixel under the pointer. |
+| Reference | The reference is the cursor the others are measured from, C0 to begin with. It is drawn as a solid line with a filled time label, where the others are dotted and outlined. Clicking a cursor's time label makes it the reference. The reference cannot be removed. |
+| Active cursor | The active cursor is the one the Left and Right keys move, one pixel column at a time, or ten with Shift. A pixel column is one sample once the view is zoomed in to a sample per pixel, so a cursor can be stepped onto the tip of a spike. The active cursor is the one last dragged, picked by clicking its time label or its row in the cursor table, or added. Its row in the cursor table is highlighted, and where there is more than one cursor its line is drawn heavier. Removing the active cursor makes the reference active. |
+| Time labels | Each cursor's time label sits in the row of time labels, over any it would collide with, and gives the cursor's name and time. Clicking it makes that cursor the reference and the active cursor; where labels overlap, the one on top takes the click. |
+| Dimensions | Near the top of the plot, each cursor has a dimension line from the reference to it, with an arrowhead at the cursor. The line is broken around the time between them and its inverse in Hz, which sit on a dark fill so that they read over lines and graticules. |
+| Markers and values | Where each cursor crosses the selected channel's trace, markers show the maximum above and the minimum below of what the pixel there is drawn from, or the single sample when the pixel holds one. In the heatmap there is no marker, and the one value the color shows is labeled level with the middle of the row. |
+| Selected channel | The cursors read the selected channel, which is chosen by clicking its trace or label, or with Q and E. Its label is boxed, and a faint band lies behind its row; in the heatmap, which would cover the band, white lines lie just above and below the row instead. With none selected, turning the cursors on or pressing X selects the first shown channel in view. Escape clears the selection, as does hiding the channel. With a channel expanded, its name is given in the top left of the plot. |
+| Cursor table | The cursor table, in the lower left of the plot, gives each cursor's readings in numbers (see [Cursor table](#cursor-table)). |
 
 ### Cursor table
 
 The cursor table, in the lower left of the plot, gives each cursor's readings on the selected channel, one row per cursor ([](#fig-cursor-table)).
 
 ^^^
-![Cursor table with numbered elements](~/images/waveform-scope/cursor-table.png){#fig-cursor-table}
-^^^ The cursor table is shown with four cursors, at several samples per pixel. C0 is both the reference and the active cursor. Its numbers match those in the table below.
+![Cursor table](~/images/waveform-scope/cursor-table.png){#fig-cursor-table}
+^^^ The cursor table is shown with four cursors, at several samples per pixel. C0 is both the reference and the active cursor.
 
 | Element | Description |
 |---|---|
-| 1. Channel label | The label gives the selected channel, which the cursors read, or No channel when none is selected. |
-| 2. C0 to C3 buttons | While the display is paused, each cursor's button centers the screen on that cursor, which reaches a cursor that is off the screen. The reference's button is filled, as its time label is. |
-| 3. Active row | The active cursor's row is highlighted. Clicking anywhere else on a row makes its cursor the active cursor. |
-| 4. t (s) | This column gives each cursor's time in seconds, as its time label does. |
-| 5. dt (ms) | This column gives each cursor's time from the reference in milliseconds, which is negative before the reference. It is blank for the reference itself. |
-| 6. 1/dt (Hz) | This column gives the inverse of dt, in Hz, which is the frequency of a signal whose period spans the two cursors. |
-| 7. min, max | These columns give the minimum and maximum of the samples the cursor's pixel column is drawn from, in the signal's units. At one sample per pixel, and always in the heatmap, the two are one value, and a single column, y, gives it instead. |
-| 8. dy min, dy max | These bound how far the signal at a cursor may differ from the signal at the reference. A cursor reads what its pixel is drawn from, which spans the signal's minimum to maximum over the samples it covers, so the true difference between the two cursors lies somewhere from dy min (this cursor's minimum less the reference's maximum) to dy max (this cursor's maximum less the reference's minimum). The range narrows as zooming in puts fewer samples in each pixel. At one sample per pixel, and always in the heatmap, the two are equal, and a single column, dy, gives the difference instead. |
-| 9. x | The x button removes that cursor. The reference has none, since it cannot be removed. |
-| 10. + Add cursor | This button adds a cursor in the middle of the screen and makes it the active cursor. It is disabled at four cursors. |
-| 11. Home | Home brings the cursors to the middle of the screen, keeping their spacing, or spreads them evenly if they span more than the screen. |
+| Channel label | The label gives the selected channel, which the cursors read, or No channel when none is selected. |
+| C0 to C3 buttons | While the display is paused, each cursor's button centers the screen on that cursor, which reaches a cursor that is off the screen. The reference's button is filled, as its time label is. |
+| Active row | The active cursor's row is highlighted. Clicking anywhere else on a row makes its cursor the active cursor. |
+| t (s) | This column gives each cursor's time in seconds, as its time label does. |
+| dt (ms) | This column gives each cursor's time from the reference in milliseconds, which is negative before the reference. It is blank for the reference itself. |
+| 1/dt (Hz) | This column gives the inverse of dt, in Hz, which is the frequency of a signal whose period spans the two cursors. |
+| min, max | These columns give the minimum and maximum of the samples the cursor's pixel column is drawn from, in the signal's units. At one sample per pixel, and always in the heatmap, the two are one value, and a single column, y, gives it instead. |
+| dy min, dy max | These bound how far the signal at a cursor may differ from the signal at the reference. A cursor reads what its pixel is drawn from, which spans the signal's minimum to maximum over the samples it covers, so the true difference between the two cursors lies somewhere from dy min (this cursor's minimum less the reference's maximum) to dy max (this cursor's maximum less the reference's minimum). The range narrows as zooming in puts fewer samples in each pixel. At one sample per pixel, and always in the heatmap, the two are equal, and a single column, dy, gives the difference instead. |
+| x | The x button removes that cursor. The reference has none, since it cannot be removed. |
+| + Add cursor | This button adds a cursor in the middle of the screen and makes it the active cursor. It is disabled at four cursors. |
+| Home | Home brings the cursors to the middle of the screen, keeping their spacing, or spreads them evenly if they span more than the screen. |
 
 ## Clipping
 
