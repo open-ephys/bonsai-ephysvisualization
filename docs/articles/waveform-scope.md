@@ -21,23 +21,23 @@ The viewer opens by double-clicking the WaveformScope node while the workflow is
 
 Every control has a tooltip, shown when the pointer rests on it for a moment, saying what it does and naming its keys and gestures.
 
-## WaveformScope layout
+## Layout
 
-The window has three parts ([](#fig-window)):
+The WaveformScope is divided into three parts ([](#fig-window)).
+
+^^^
+![The WaveformScope window with its parts numbered](~/images/waveform-scope/window.png){#fig-window}
+^^^ The window shows 64 channels of a NeuropixelsV2 recording at a 1 s timebase, fitted to the plot. Its numbers match those in the list below.
 
 1. The plot shows each channel as a trace, or as a row of color in the heatmap, against time (see [Plot](#plot)).
 1. The control panel shows and sets the display settings (see [Control panel](#control-panel)).
 1. Pause holds the display still, and the record bar under it shows how much recent signal there is to look back through (see [Pause and the record bar](#pause-and-the-record-bar)).
 
-^^^
-![The WaveformScope window with its parts numbered](~/images/waveform-scope/window.png){#fig-window}
-^^^ The window shows 64 channels of a NeuropixelsV2 recording at a 1 s timebase, fitted to the plot. Its numbers match those in the list above.
-
-The NeuropixelsV2 recording in the figures of this section and in the videos on this page is of area CA1 of mouse hippocampus, recorded with a quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0), converted to microvolts and high-pass filtered at 300 Hz.
+The NeuropixelsV2 recording in the figures and videos on this page is of area CA1 of mouse hippocampus, recorded with a quad-shank probe, from [DANDI:001470](https://dandiarchive.org/dandiset/001470/draft) (Mohapatra, Leaman, Janssen, Baker, and van der Meer, CC BY 4.0), converted to microvolts and high-pass filtered at 300 Hz.
 
 ### Plot
 
-The plot shows each channel as a trace, or as a row of color in the heatmap, against time. What is drawn in and around it in every view is described below, grouped by what it tells you ([](#fig-paused)). The expanded channel and the heatmap have sections of their own, [Expanded channel](#expanded-channel) and [Heatmap](#heatmap).
+What is drawn in and around the plot in every view is described below, grouped by what it tells you ([](#fig-paused)). The expanded channel and the heatmap have sections of their own, [Expanded channel](#expanded-channel) and [Heatmap](#heatmap).
 
 ^^^
 ![The plot, paused, with its parts numbered](~/images/waveform-scope/npx2_plot-paused.png){#fig-paused}
@@ -89,7 +89,7 @@ The control panel is the row of controls under the plot ([](#fig-control-panel))
 
 ^^^
 ![Traces in color groups](~/images/waveform-scope/npx2_color-groups.png){#fig-color-groups}
-^^^ Channels share colors in groups of 4, on the Open Ephys GUI palette. At 10 px a row, only every 2nd channel is labeled.
+^^^ Channels share colors in groups of 4. At 10 px a row, only every 2nd channel is labeled.
 
 ### Pause and the record bar
 
@@ -99,7 +99,7 @@ Pause, in the window's lower right, pauses or resumes the display, as Space does
 ![Pause and the record bar](~/images/waveform-scope/record-bar.png){#fig-record-bar}
 ^^^ The record is filling: it holds 14.5 s of the 30.0 s it can hold.
 
-The record bar under Pause shows how full the record is, and Record Length gives the seconds it holds out of the seconds it can hold ([](#fig-record-bar)). The record is a ring buffer: once it is full, each new sample replaces the oldest, so it always holds the most recent signal, and the bar stays full. It is not written while the display is paused, and is cleared when the display resumes, so it fills again from empty. How many seconds it holds is set by the node's HistorySize, from the channel count and sample rate (see [Input properties](#input-properties)).
+The record bar under Pause shows how full the record is, and Record Length gives the seconds it holds out of the seconds it can hold ([](#fig-record-bar)). The record is a ring buffer: once it is full, each new sample replaces the oldest, so it always holds the most recent signal, and the bar stays full. It is not written while the display is paused, and is cleared when the display resumes, so it fills again from empty. How many seconds it can hold follows from the node's HistorySize, the channel count and the sample rate (see [Input properties](#input-properties)).
 
 ## Array input
 
@@ -131,7 +131,7 @@ Settings are properties of the node. The viewer reads and writes them directly, 
 > [!NOTE]
 > Changes made in the viewer are not saved automatically. Save the workflow to keep them.
 
-Only the [input properties](#input-properties) and [display properties](#display-properties) are saved with the workflow. The view is not: whether the display is paused, where it is scrolled and zoomed to, the expanded and selected channels, the cursors, and the record of recent signal.
+Only the [input properties](#input-properties) and [display properties](#display-properties) are saved with the workflow. The view is not: whether the display is paused, where it is scrolled to, the zoom on an expanded channel's amplitude, the expanded and selected channels, the cursors, and the record of recent signal.
 
 A typed value, such as a Timebase or Range, takes effect when the field is left, by pressing Enter or clicking elsewhere.
 
@@ -144,11 +144,11 @@ These properties describe the samples the node is given, and can only be set in 
 | [SampleRate](xref:OpenEphys.EphysVisualization.Design.WaveformScope.SampleRate) | Each channel is sampled at this rate, in Hz, which sets the time axis. |
 | [Scale](xref:OpenEphys.EphysVisualization.Design.WaveformScope.Scale), [Offset](xref:OpenEphys.EphysVisualization.Design.WaveformScope.Offset) | What is drawn is (sample − Offset) × Scale, as when turning ADC counts into microvolts. The viewer cannot know what unit that gives, so amplitudes are shown without a unit. The expanded channel's amplitude per division is the one exception, which reads a.u./div, for arbitrary units. |
 | [SaturationLow](xref:OpenEphys.EphysVisualization.Design.WaveformScope.SaturationLow), [SaturationHigh](xref:OpenEphys.EphysVisualization.Design.WaveformScope.SaturationHigh) | A channel is marked as clipping when a sample, before Offset and Scale are applied, reaches either of these values (see [Clipping](#clipping)). When they are left empty, the limits of the input's integer type are used, such as 0 and 65535 for unsigned 16-bit samples, and floating point input is not checked. An ADC that does not fill its type, such as a 10-bit ADC in 16-bit samples, never reaches those limits, so for it they need to be set. |
-| [HistorySize](xref:OpenEphys.EphysVisualization.Design.WaveformScope.HistorySize) | This is the memory, in megabytes, given to the record of recent signal that a paused view is redrawn from. How many seconds that holds depends on the channel count and sample rate, and is shown as Record Length under Pause. For the channel counts and sample rates of ONIX devices, see [Data Elements](https://open-ephys.github.io/bonsai-onix1-docs/api/data-elements.html) in the OpenEphys.Onix1 documentation. This calculate how much data is produced per unit of time for setting HistorySize |
+| [HistorySize](xref:OpenEphys.EphysVisualization.Design.WaveformScope.HistorySize) | This is the memory, in megabytes, given to the record of recent signal that a paused view is redrawn from. Each sample is kept as a 4-byte float, so the record holds about HistorySize × 1,048,576 / (channels × 4 × SampleRate) seconds: at the default of 512, 384 channels at 30 kHz hold about 11.7 s. The seconds it holds are shown as Record Length under Pause. |
 
 ### Display properties
 
-These properties can also be set in the viewer itself, with the controls below, and most with keys and gestures as well (see [Control panel](#control-panel) and [Keys and mouse](#keys-and-mouse)).
+These properties can also be set in the viewer itself, with the controls listed below, and most with keys and gestures as well (see [Control panel](#control-panel) and [Keys and mouse](#keys-and-mouse)).
 
 | Property | Control |
 |---|---|
@@ -246,11 +246,9 @@ With many channels, the plot can be too crowded to read all at once: each channe
 1. Press Space to pause the display.
 1. Hold Shift and turn the wheel, or press A and D, to move back and forward in time.
 1. Middle-drag to grab the plot and move it through the channels and, while paused, through time, both at once.
-1. Right-drag a box to zoom to it: the time it spans fills the plot's width, and the channels it touches fill its height. While live, a zoom box only zooms the channels, since the sweep moves under it. Right double-click to zoom all the way out.
-1. Press Space again to resume.
-1. Hide the channels that are not needed, such as unconnected or noisy ones, which only take up room: Shift+click their labels, or Shift+drag along several. Click or drag along the labels again to show them. Hidden channels are saved with the workflow, and raise no clipping warning.
+1. Right-drag a box to zoom to it: the time it spans fills the plot's width, and the channels it touches fill the plot's height. While live, a zoom box only zooms the channels, since the sweep moves under it. Right double-click to zoom all the way out.
 
-[](#fig-stacked-gestures) takes the first of these steps on a NeuropixelsV2 recording, with the keys that do the same: it moves through the channels and sets their height and gain, then pauses to move back through time and zoom in on a pair of spikes. It zooms with a Ctrl+drag rather than the right-drag of step 7, to show that gesture too (see [Mouse](#mouse)). The keys and buttons pressed are shown on screen, so each step can be matched to the tables above.
+[](#fig-stacked-gestures) takes these steps on a NeuropixelsV2 recording, with the keys that do the same: it moves through the channels and sets their height and gain, then pauses to move back through time and zoom in on a pair of spikes. It zooms with a Ctrl+drag rather than the right-drag of step 7, to show that gesture too (see [Mouse](#mouse)). The keys and buttons pressed are shown on screen, so each step can be matched to the tables above.
 
 ^^^
 <video id="fig-stacked-gestures" controls preload="metadata" src="../images/waveform-scope/npx2_stacked-view-gestures.webm"></video>
