@@ -1,3 +1,8 @@
+---
+uid: ephysvis
+title: OpenEphys.EphysVisualization
+---
+
 # OpenEphys.EphysVisualization
 
 OpenEphys.EphysVisualization is a [Bonsai](https://bonsai-rx.org/) library of visualization tools for electrophysiology, maintained by [Open Ephys](https://open-ephys.org/). It covers both the display of recorded signals and the interfaces used to configure acquisition instruments, and draws them with Dear ImGui and OpenGL.

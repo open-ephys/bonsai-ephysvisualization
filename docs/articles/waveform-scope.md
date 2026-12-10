@@ -1,3 +1,8 @@
+---
+uid: ephysvis-waveform-scope
+title: Waveform Scope
+---
+
 # Waveform Scope
 
 The [WaveformScope](xref:OpenEphys.EphysVisualization.Design.WaveformScope) node shows a sequence of matrices as a live multichannel waveform display. Each matrix is one block of samples, with one row per channel and one column per sample. The node passes its input through unchanged, so it can sit anywhere in a workflow, and its display opens like any other visualizer. Its settings are standard operator properties and are saved in the .bonsai workflow file.
