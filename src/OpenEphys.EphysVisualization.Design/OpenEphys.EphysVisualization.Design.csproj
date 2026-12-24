@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Shaders\*" LogicalName="OpenEphys.EphysVisualization.Design.Shaders.%(Filename)%(Extension)" />
+    <!-- NB: the font's licence has to be distributed with it. -->
+    <EmbeddedResource Include="Fonts\*" LogicalName="OpenEphys.EphysVisualization.Design.Fonts.%(Filename)%(Extension)" />
   </ItemGroup>
 
   <Target Name="CopyNativeDependencies" AfterTargets="AfterBuild">

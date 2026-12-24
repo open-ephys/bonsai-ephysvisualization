@@ -65,7 +65,7 @@ namespace OpenEphys.EphysVisualization.Design
             var corner = new Vector2(MathF.Floor(frame.Left), MathF.Floor(frame.Top));
             if (!gpu.Ready())
             {
-                ImGui.GetWindowDrawList().AddText(corner + new Vector2(8, 8), ImGuiPalette.VibrantCoral,
+                ImGui.GetWindowDrawList().AddText(corner + new Vector2(ImGuiScale.Px(8)), ImGuiPalette.VibrantCoral,
                     $"The traces cannot be drawn: {gpu.Error}");
                 return;
             }

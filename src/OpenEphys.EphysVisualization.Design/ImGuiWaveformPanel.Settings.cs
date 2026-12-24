@@ -52,12 +52,12 @@ namespace OpenEphys.EphysVisualization.Design
         }
 
         /// <summary>
-        /// Smallest height a channel row may be given in pixels.
+        /// Smallest height a channel row is drawn at, in pixels.
         /// </summary>
         public const int MinChannelHeight = 1;
 
         /// <summary>
-        /// Pixels the channel height steps by from the control strip.
+        /// Pixels at 100% scale the channel height steps by from the control strip.
         /// </summary>
         public const int ChannelHeightStep = 5;
 

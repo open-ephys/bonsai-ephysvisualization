@@ -24,11 +24,11 @@ namespace OpenEphys.EphysVisualization.Design
         static readonly uint ColorLabel = ImGuiPalette.White;
         static readonly uint ColorLabelBg = ImGuiPalette.WithAlpha(ImGuiPalette.Black, 0xBB);
         static readonly uint ColorTickLabel = ImGuiPalette.Grey0xCC;
-        const float LineWidth = 1.5f;
-        const float LabelPad = 3f;
-        const float HoverDist = 15f;
-        const float MajorTickHalfLen = 8f;
-        const float MinorTickHalfLen = 4f;
+        static float LineWidth => ImGuiScale.Px(1.5f);
+        static float LabelPad => ImGuiScale.Px(3f);
+        static float HoverDist => ImGuiScale.Px(15f);
+        static float MajorTickHalfLen => ImGuiScale.Px(8f);
+        static float MinorTickHalfLen => ImGuiScale.Px(4f);
         const int MinorTicksPerMajor = 5;
 
         /// <summary>
@@ -95,7 +95,7 @@ namespace OpenEphys.EphysVisualization.Design
 
                 case PlacementState.Dragging:
                     if (!ImGui.IsMouseReleased(ImGuiMouseButton.Left)) return false;
-                    if ((mouseScreenPos - draftStartScreen).LengthSquared() >= 16f)
+                    if ((mouseScreenPos - draftStartScreen).Length() >= ImGuiScale.Px(4))
                         LockDraft();
                     else
                         placement = PlacementState.ClickMode;
@@ -199,20 +199,20 @@ namespace OpenEphys.EphysVisualization.Design
                 ImGui.CalcTextSize(line3).X),
                 ImGui.CalcTextSize(line4).X);
             float lblH = lineH * 4f;
-            float lx   = e.X + 8f;
+            float lx   = e.X + ImGuiScale.Px(8);
             float ly   = e.Y - lblH / 2f;
 
             dl.AddRectFilled(
                 new Vector2(lx - LabelPad, ly - LabelPad),
                 new Vector2(lx + lblW + LabelPad, ly + lblH + LabelPad),
-                ColorLabelBg, 3f);
+                ColorLabelBg, ImGuiScale.Px(3));
             dl.AddText(new Vector2(lx, ly),              ColorLabel, line1);
             dl.AddText(new Vector2(lx, ly + lineH),      ColorLabel, line2);
             dl.AddText(new Vector2(lx, ly + lineH * 2f), ColorLabel, line3);
             dl.AddText(new Vector2(lx, ly + lineH * 3f), ColorLabel, line4);
         }
 
-        // Offset is computed so the text clears the tick end by 2 px regardless of ruler angle.
+        // Offset is computed so the text clears the tick end by the gap regardless of ruler angle.
         static void DrawTickLabel(ImDrawListPtr dl, Vector2 tickCenter, string text,
             Vector2 perp, float halfLen)
         {
@@ -220,11 +220,12 @@ namespace OpenEphys.EphysVisualization.Design
             var   leftDir  = new Vector2(-perp.X, -perp.Y);
             float halfExt  = (tsz.X / 2f) * Math.Abs(leftDir.X)
                            + (tsz.Y / 2f) * Math.Abs(leftDir.Y);
-            var   center   = tickCenter + leftDir * (halfLen + 2f + halfExt);
+            var   center   = tickCenter + leftDir * (halfLen + ImGuiScale.Px(2) + halfExt);
             var   textPos  = center - new Vector2(tsz.X / 2f, tsz.Y / 2f);
-            const float pad = 1f;
+            var pad = ImGuiScale.Px(1);
             dl.AddRectFilled(textPos - new Vector2(pad, pad),
-                             textPos + tsz + new Vector2(pad, pad), ImGuiPalette.WithAlpha(ImGuiPalette.Black, 0x88), 2f);
+                             textPos + tsz + new Vector2(pad, pad), ImGuiPalette.WithAlpha(ImGuiPalette.Black, 0x88),
+                             ImGuiScale.Px(2));
             dl.AddText(textPos, ColorTickLabel, text);
         }
 

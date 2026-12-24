@@ -12,13 +12,13 @@ namespace OpenEphys.EphysVisualization.Design
         const int TimeDivisions = 10;
 
         static readonly uint ColSweepCursor = ImGuiPalette.Yellow;
-        const float SweepCursorWeight = 1;
+        static float SweepCursorWeight => ImGuiScale.Line(1);
         internal static readonly uint ColGraticule = ImGuiPalette.Grey0x88;
-        internal const float GraticuleWeight = 1;
+        internal static float GraticuleWeight => ImGuiScale.Line(1);
         const int AmplitudeDivisions = 10;
         static readonly uint ColDivision = ImGuiPalette.Grey0x55;
-        const float DivisionDotGap = 3;
-        const float HoverLineWeight = 3;
+        static float DivisionDotGap => ImGuiScale.Px(3);
+        static float HoverLineWeight => ImGuiScale.Line(3);
         static readonly uint ColHoveredRow = ImGuiPalette.Grey0x99;
         static readonly uint ColClipping = ImGuiPalette.Red;
         static readonly uint ColSelectedRow = ImGuiPalette.WithAlpha(ImGuiPalette.White, 0x20);
@@ -31,7 +31,7 @@ namespace OpenEphys.EphysVisualization.Design
         /// Color and weight of the plot's frame, for the control strip's divider to match.
         /// </summary>
         public static readonly uint FrameColor = ColGraticule;
-        public const float FrameWeight = GraticuleWeight;
+        public static float FrameWeight => GraticuleWeight;
         const float HoverFillAlpha = 0.65f;
 
         // The plot of the lane the pointer works in, which every lane's matches in width.
@@ -293,7 +293,7 @@ namespace OpenEphys.EphysVisualization.Design
                 return new[] { new Lane(laneRows[0], labelsLeft, columnLeft, columnWidth, false) };
 
             var labelGap = Math.Max(0, columnLeft - labelsLeft - labelWidth);
-            var gap = Math.Max(2, ImGui.GetStyle().ItemSpacing.X - labelGap);
+            var gap = Math.Max(ImGuiScale.Px(2), ImGui.GetStyle().ItemSpacing.X - labelGap);
             var stripWidth = ImGui.GetFrameHeight();
             bool IsStrip(int lane) => expandedLane >= 0 && lane != expandedLane;
             var fullCount = expandedLane >= 0 ? 1 : count;
@@ -385,13 +385,13 @@ namespace OpenEphys.EphysVisualization.Design
             var middle = (min + max) / 2;
             var reach = MathF.Floor(side * 0.3f);
             var head = MathF.Floor(side * 0.15f);
-            draw.AddLine(middle - new Vector2(reach, 0), middle + new Vector2(reach, 0), color);
+            draw.AddLine(middle - new Vector2(reach, 0), middle + new Vector2(reach, 0), color, ImGuiScale.Line(1));
             foreach (var direction in new[] { -1f, 1f })
             {
                 var tip = widened ? middle + new Vector2(direction * head, 0) : middle + new Vector2(direction * reach, 0);
                 var back = widened ? head : -head;
-                draw.AddLine(tip, tip + new Vector2(direction * back, -head), color);
-                draw.AddLine(tip, tip + new Vector2(direction * back, head), color);
+                draw.AddLine(tip, tip + new Vector2(direction * back, -head), color, ImGuiScale.Line(1));
+                draw.AddLine(tip, tip + new Vector2(direction * back, head), color, ImGuiScale.Line(1));
             }
         }
 
@@ -484,7 +484,7 @@ namespace OpenEphys.EphysVisualization.Design
             var travel = Math.Max(0, axisLast - axisFirst - window.Span);
 
             // NB: the inset ImGui gives its own scrollbar grabs.
-            var inset = Math.Max(0f, Math.Min(3f, MathF.Floor((height - 2f) / 2f)));
+            var inset = Math.Max(0f, Math.Min(ImGuiScale.Px(3), MathF.Floor((height - 2f) / 2f)));
             var trackLeft = left + inset;
             var trackWidth = width - 2 * inset;
 
@@ -624,7 +624,7 @@ namespace OpenEphys.EphysVisualization.Design
             var starts = LanesFor(rows) ?? new[] { 0, rows };
             var layouts = new RowLayout[starts.Length - 1];
             for (int lane = 0; lane < layouts.Length; lane++)
-                layouts[lane] = new RowLayout(starts[lane], starts[lane + 1], ChannelHeight, top, bottom, origin, slots);
+                layouts[lane] = new RowLayout(starts[lane], starts[lane + 1], RowHeight, top, bottom, origin, slots);
 
             if (expandedLane >= layouts.Length)
                 expandedLane = -1;
@@ -708,7 +708,8 @@ namespace OpenEphys.EphysVisualization.Design
                 if (i == selected && expandedRow < 0)
                 {
                     var boxTop = MathF.Floor(markTop);
-                    draw.AddRect(new Vector2(left, boxTop), new Vector2(right, boxTop + markHeight), WaveformCursors.Color);
+                    draw.AddRect(new Vector2(left, boxTop), new Vector2(right, boxTop + markHeight), WaveformCursors.Color,
+                        0f, ImGuiScale.Line(1));
                 }
 
                 var priority = i == hoveredRow || i == selected || clipping;
@@ -785,11 +786,11 @@ namespace OpenEphys.EphysVisualization.Design
             if (position < shown.Start || position >= shown.End)
                 return;
 
-            // NB: on the pixel the position is drawn in. AddLine moves its ends half a pixel, which centers the line
-            // on that pixel, and is taken back vertically.
-            var x = frame.Axis.X(position);
-            var top = frame.Layout.Origin - 0.5f;
-            draw.AddLine(new Vector2(x, top), new Vector2(x, top + frame.Layout.Height), ColSweepCursor, SweepCursorWeight);
+            // NB: from the pixel the position is drawn in, and a filled rect, since AddLine blurs a line of two pixels.
+            var x = MathF.Floor(frame.Axis.X(position));
+            var top = frame.Layout.Origin;
+            draw.AddRectFilled(new Vector2(x, top), new Vector2(x + SweepCursorWeight, top + frame.Layout.Height),
+                ColSweepCursor);
         }
 
         /// <summary>
@@ -824,7 +825,7 @@ namespace OpenEphys.EphysVisualization.Design
             var min = new Vector2(wide ? box.Min.X : plotMin.X, box.Tall ? box.Min.Y : plotMin.Y);
             var max = new Vector2(wide ? box.Max.X : plotMax.X, box.Tall ? box.Max.Y : plotMax.Y);
             PixelRect.Fill(draw, min, max, ColZoomBoxFill);
-            PixelRect.Outline(draw, min, max, ColZoomBox);
+            PixelRect.Outline(draw, min, max, ColZoomBox, GraticuleWeight);
         }
 
         // NB: after the cursors, so that a click that grabs a cursor's line does not also select.
@@ -870,13 +871,13 @@ namespace OpenEphys.EphysVisualization.Design
                 var offset = MathF.Floor(side * 0.12f);
                 var front = (Min: a + new Vector2(0, offset), Max: b + new Vector2(-offset, 0));
                 var back = (Min: front.Min + new Vector2(offset, -offset), Max: front.Max + new Vector2(offset, -offset));
-                draw.AddRect(front.Min, front.Max, color);
-                draw.AddLine(back.Min, new Vector2(back.Max.X, back.Min.Y), color);
-                draw.AddLine(new Vector2(back.Max.X, back.Min.Y), back.Max, color);
+                draw.AddRect(front.Min, front.Max, color, 0f, ImGuiScale.Line(1));
+                draw.AddLine(back.Min, new Vector2(back.Max.X, back.Min.Y), color, ImGuiScale.Line(1));
+                draw.AddLine(new Vector2(back.Max.X, back.Min.Y), back.Max, color, ImGuiScale.Line(1));
             }
             else
             {
-                draw.AddRect(a, b, color);
+                draw.AddRect(a, b, color, 0f, ImGuiScale.Line(1));
             }
 
             return side + pad.X;
@@ -912,7 +913,7 @@ namespace OpenEphys.EphysVisualization.Design
             var rounding = ImGui.GetStyle().ChildRounding;
             var fill = ImGui.IsItemHovered() ? ImGui.GetColorU32(ImGuiCol.ButtonHovered) : PlotText.LabelBackground;
             draw.AddRectFilled(corner - pad, corner + size + pad, fill, rounding);
-            draw.AddRect(corner - pad, corner + size + pad, ColClipping, rounding);
+            draw.AddRect(corner - pad, corner + size + pad, ColClipping, rounding, ImGuiScale.Line(1));
             if (ClipFlashOn)
                 draw.AddText(corner, ColClipping, Text);
         }
@@ -938,11 +939,12 @@ namespace OpenEphys.EphysVisualization.Design
         /// </summary>
         internal static void BracketRow(ImDrawListPtr draw, in PlotFrame frame, int row, uint color)
         {
+            var weight = ImGuiScale.Line(1);
             var top = MathF.Floor(frame.Layout.RowTop(row));
             var bottom = MathF.Floor(frame.Layout.RowTop(row) + frame.Layout.RowHeight);
             var right = frame.Left + frame.Width;
-            draw.AddRectFilled(new Vector2(frame.Left, top - 1), new Vector2(right, top), color);
-            draw.AddRectFilled(new Vector2(frame.Left, bottom), new Vector2(right, bottom + 1), color);
+            draw.AddRectFilled(new Vector2(frame.Left, top - weight), new Vector2(right, top), color);
+            draw.AddRectFilled(new Vector2(frame.Left, bottom), new Vector2(right, bottom + weight), color);
         }
 
         static void DrawFrame(ImDrawListPtr draw, float left, float width, float top, float bottom) =>
@@ -974,7 +976,7 @@ namespace OpenEphys.EphysVisualization.Design
                 var x = axis.X(position);
 
                 var l = MathF.Floor(x);
-                if (l > left + 1 && l < left + width - 1)
+                if (l > left + GraticuleWeight && l < left + width - GraticuleWeight)
                     DivisionDots(draw, new Vector2(l, t), b - t, vertical: true);
 
                 var seconds = d * Timebase / TimeDivisions;
@@ -1031,10 +1033,12 @@ namespace OpenEphys.EphysVisualization.Design
         static void DivisionDots(ImDrawListPtr draw, Vector2 start, float length, bool vertical)
         {
             // NB: whole-pixel rects, as for the frame, since a 1 px line drawn any other way blurs.
-            for (var d = 0f; d < length; d += GraticuleWeight + DivisionDotGap)
+            var weight = GraticuleWeight;
+            var pitch = weight + DivisionDotGap;
+            for (var d = 0f; d < length; d += pitch)
             {
                 var at = vertical ? start + new Vector2(0, d) : start + new Vector2(d, 0);
-                draw.AddRectFilled(at, at + new Vector2(GraticuleWeight), ColDivision);
+                draw.AddRectFilled(at, at + new Vector2(weight), ColDivision);
             }
         }
     }

@@ -29,7 +29,7 @@ namespace OpenEphys.EphysVisualization.Design
             var size = ImGui.CalcTextSize(text);
             draw.AddRectFilled(corner - pad, corner + size + pad, LabelBackground, rounding);
             if (outline)
-                draw.AddRect(corner - pad, corner + size + pad, ImGui.GetColorU32(ImGuiCol.Border), rounding);
+                draw.AddRect(corner - pad, corner + size + pad, ImGui.GetColorU32(ImGuiCol.Border), rounding, ImGuiScale.Line(1));
             draw.AddText(corner, ImGui.GetColorU32(ImGuiCol.Text), text);
         }
 
