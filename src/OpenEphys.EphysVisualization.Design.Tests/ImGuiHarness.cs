@@ -21,8 +21,10 @@ namespace OpenEphys.EphysVisualization.Design.Tests
         public static readonly Vector2 DisplaySize = new(1200, 800);
 
         readonly ImGuiContextPtr context;
+        readonly ImGuiStyle unscaledStyle;
+        readonly float unscaledDragThreshold;
 
-        public ImGuiHarness()
+        public ImGuiHarness(float scale = 1)
         {
             context = ImGui.CreateContext(null);
             ImGui.SetCurrentContext(context);
@@ -34,7 +36,17 @@ namespace OpenEphys.EphysVisualization.Design.Tests
             io.BackendFlags |= ImGuiBackendFlags.RendererHasTextures;
             io.DisplaySize = DisplaySize;
             io.DeltaTime = 1 / 60f;
+
+            UiFont.Load();
+            unscaledStyle = *ImGui.GetStyle().Handle;
+            unscaledDragThreshold = io.MouseDragThreshold;
+            Scale(scale);
         }
+
+        /// <summary>
+        /// Moves the context to a display scaled by <paramref name="factor"/>, as the control does between frames.
+        /// </summary>
+        public void Scale(float factor) => ImGuiScale.Apply(unscaledStyle, unscaledDragThreshold, factor);
 
         /// <summary>
         /// Runs one frame, drawing into a window that fills the display as the visualizer's does.

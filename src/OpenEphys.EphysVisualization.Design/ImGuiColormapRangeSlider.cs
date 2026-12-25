@@ -14,14 +14,14 @@ namespace OpenEphys.EphysVisualization.Design
     public static class ImGuiColormapRangeSlider
     {
         const int   GradientSegments  = 32;
-        const float HandleVisualWidth = 3f;
-        const float HandleHitWidth    = 14f;
-        const float HandleOverbitePx  = 3f;  // handle extends this far above/below the bar
+        static float HandleVisualWidth => ImGuiScale.Px(3f);
+        static float HandleHitWidth    => ImGuiScale.Px(14f);
+        static float HandleOverbitePx  => ImGuiScale.Px(3f);  // handle extends this far above/below the bar
         static readonly uint  ColorHandle       = ImGuiPalette.White;
         static readonly uint  ColorHandleActive = ImGuiPalette.BrightFern;
         static readonly uint  ColorText         = ImGuiPalette.White;
-        const float TextPadPx         = 4f;
-        const float LabelGapPx        = 4f;
+        static float TextPadPx         => ImGuiScale.Px(4f);
+        static float LabelGapPx        => ImGuiScale.Px(4f);
 
         /// <summary>
         /// Draws the control and handles handle-drag interaction. Must be called once per frame.

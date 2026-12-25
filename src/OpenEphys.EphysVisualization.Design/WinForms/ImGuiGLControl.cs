@@ -17,7 +17,8 @@ namespace OpenEphys.EphysVisualization.Design.WinForms
     /// </summary>
     /// <remarks>
     /// Each <see cref="ImGuiGLControl"/> owns its ImGui context and makes it current around its own frames
-    /// and messages, so several can live in one process.
+    /// and messages, so several can live in one process. A derived control can load its own font or change the style,
+    /// at the sizes for 100%, once <see cref="OnHandleCreated"/> of this class has returned.
     /// </remarks>
     public class ImGuiGLControl : GLControl
     {
@@ -30,6 +31,9 @@ namespace OpenEphys.EphysVisualization.Design.WinForms
         bool resizing;
         bool initialized;
         int renderDepth;
+        ImGuiStyle unscaledStyle;
+        float unscaledDragThreshold;
+        float appliedScale;
         bool paced = true;
         DisplayPacer? pacer;
 
@@ -68,6 +72,20 @@ namespace OpenEphys.EphysVisualization.Design.WinForms
         /// Gets the refresh rate, in Hz, of the monitor the control is on.
         /// </summary>
         public int RefreshRate => pacer?.RefreshRate ?? DisplayPacer.DefaultRefreshRate;
+
+        /// <summary>
+        /// Gets the scale factor of the display the control is on, as Windows gives it to the process: 1 at 100%, 1.5
+        /// at 150%.
+        /// </summary>
+        /// <remarks>
+        /// The control draws text and ImGui's widgets at this scale. Code that draws in <see cref="Render"/> scales
+        /// its own sizes with <see cref="ImGuiScale"/>. A process that Windows tells only one scale, as it does
+        /// Bonsai, keeps that scale on every display, and Windows stretches its windows on those with another.
+        /// </remarks>
+        // NB: not from DeviceDpi, which on .NET Framework stays at 96 unless the program's configuration file asks for
+        // more, and Bonsai has none.
+        public unsafe float DpiScale =>
+            ImGuiImplWin32.GetDpiScaleForHwnd(IsHandleCreated ? Handle.ToPointer() : null);
 
         /// <summary>
         /// Occurs once per frame, with this control's ImGui context current, for the handler to draw with ImGui.
@@ -157,8 +175,30 @@ namespace OpenEphys.EphysVisualization.Design.WinForms
 
             ImGuiImplWin32.InitForOpenGL(Handle.ToPointer());
             ImGuiImplOpenGL3.Init((string?)null);
+            appliedScale = 0;
             initialized = true;
             UpdatePacer();
+        }
+
+        // NB: ImGui draws each size of its font as it is first needed, so a new scale takes only a new style.
+        unsafe void ApplyScale()
+        {
+            var scale = DpiScale;
+            if (appliedScale == scale)
+                return;
+
+            // NB: at the first frame, to keep the font and style that a derived control may have set once its handle was
+            // created.
+            if (appliedScale == 0)
+            {
+                if (ImGui.GetIO().Fonts.Fonts.Size == 0)
+                    UiFont.Load();
+                unscaledStyle = *ImGui.GetStyle().Handle;
+                unscaledDragThreshold = ImGui.GetIO().MouseDragThreshold;
+            }
+
+            ImGuiScale.Apply(unscaledStyle, unscaledDragThreshold, scale);
+            appliedScale = scale;
         }
 
         void UpdatePacer()
@@ -193,6 +233,7 @@ namespace OpenEphys.EphysVisualization.Design.WinForms
                 try
                 {
                     MakeContextsCurrent();
+                    ApplyScale();
 
                     // NB: the Win32 and OpenGL3 backends share one current-context global inside
                     // ImGuiImpl.dll, and WndProc on any ImGuiGLControl repoints it. A message for another

@@ -11,9 +11,9 @@ namespace OpenEphys.EphysVisualization.Design
     internal static class ImGuiThresholdSlider
     {
         const int GradientSegments = 32;
-        const float HandleVisualWidth = 3f;
-        const float HandleOverbitePx = 3f;
-        const float LabelGapPx = 2f;
+        static float HandleVisualWidth => ImGuiScale.Px(3f);
+        static float HandleOverbitePx => ImGuiScale.Px(3f);
+        static float LabelGapPx => ImGuiScale.Px(2f);
         static readonly uint ColorHandle = ImGuiPalette.White;
         static readonly uint ColorHandleActive = ImGuiPalette.BrightFern;
         static readonly uint ColorText = ImGuiPalette.White;

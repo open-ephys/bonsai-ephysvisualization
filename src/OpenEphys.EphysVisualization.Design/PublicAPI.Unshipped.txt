@@ -1,1 +1,5 @@
 #nullable enable
+OpenEphys.EphysVisualization.Design.ImGuiScale
+OpenEphys.EphysVisualization.Design.WinForms.ImGuiGLControl.DpiScale.get -> float
+static OpenEphys.EphysVisualization.Design.ImGuiScale.Factor.get -> float
+static OpenEphys.EphysVisualization.Design.ImGuiScale.Px(float size) -> float

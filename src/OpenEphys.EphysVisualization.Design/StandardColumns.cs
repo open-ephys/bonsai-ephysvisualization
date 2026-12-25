@@ -11,7 +11,7 @@ namespace OpenEphys.EphysVisualization.Design
     public readonly struct ControlStripColumn
     {
         /// <summary>
-        /// The width, in pixels, a column's controls are given unless it asks for another.
+        /// The width, in pixels at 100% scale, a column's controls are given unless it asks for another.
         /// </summary>
         public const float DefaultWidth = 150;
 
@@ -29,8 +29,8 @@ namespace OpenEphys.EphysVisualization.Design
         /// Draws the column's controls, once per frame, from the cursor, given the width in pixels they have to fill.
         /// </param>
         /// <param name="width">
-        /// The width, in pixels, the controls need. The column is given at least this, and at least its label's
-        /// width, and more where a wider column shares its place in the strip's grid.
+        /// The width, in pixels at 100% scale, the controls need. The column is given at least this, and at least its
+        /// label's width, and more where a wider column shares its place in the strip's grid.
         /// </param>
         /// <exception cref="ArgumentNullException"><paramref name="label"/> or <paramref name="draw"/> is null.</exception>
         /// <exception cref="ArgumentOutOfRangeException"><paramref name="width"/> is not positive.</exception>
@@ -51,7 +51,7 @@ namespace OpenEphys.EphysVisualization.Design
         }
 
         /// <summary>
-        /// Gets the width, in pixels, the column's controls need.
+        /// Gets the width, in pixels at 100% scale, the column's controls need.
         /// </summary>
         public float Width { get; }
 
@@ -152,7 +152,7 @@ namespace OpenEphys.EphysVisualization.Design
                     channelHeight = ImGuiWaveformPanel.StepChannelHeight(previousHeight, -1);
                 panel.ChannelHeight = channelHeight;
             }
-            ImGuiWidgets.Tooltip("Height of each channel's row, in pixels.\n" +
+            ImGuiWidgets.Tooltip("Height of each channel's row, in pixels at 100% display scaling.\n" +
                 "Keys: Ctrl+W taller, Ctrl+S shorter\n" +
                 "On the plot: Ctrl+Wheel, or Ctrl+Drag up and down or right-drag a box while paused",
                 single ? SingleChannelHint : "Turn Fit off to set the height yourself.");

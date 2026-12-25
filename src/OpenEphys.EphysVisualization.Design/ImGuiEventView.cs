@@ -33,7 +33,7 @@ namespace OpenEphys.EphysVisualization.Design
         const int Bins = 1024;
 
         // How far from the threshold's line, in pixels, the pointer still takes hold of it.
-        const float ThresholdGrab = 4;
+        static float ThresholdGrab => ImGuiScale.Px(4);
 
         readonly int channels;
         readonly float span;
@@ -306,7 +306,7 @@ namespace OpenEphys.EphysVisualization.Design
             var max = min + new Vector2(w, h);
             if (!gpu.Ready())
             {
-                draw.AddText(min + new Vector2(4, 4), ImGuiPalette.VibrantCoral, $"Events cannot be drawn: {gpu.Error}");
+                draw.AddText(min + new Vector2(ImGuiScale.Px(4)), ImGuiPalette.VibrantCoral, $"Events cannot be drawn: {gpu.Error}");
                 return null;
             }
 
@@ -359,12 +359,14 @@ namespace OpenEphys.EphysVisualization.Design
                 draggingThreshold = false;
 
             if (HeightOf(0) is float zero)
-                draw.AddLine(new Vector2(min.X, zero), new Vector2(max.X, zero), ImGuiPalette.WithAlpha(ImGuiPalette.Grey0x80, 0x80));
+                draw.AddLine(new Vector2(min.X, zero), new Vector2(max.X, zero), ImGuiPalette.WithAlpha(ImGuiPalette.Grey0x80, 0x80),
+                    ImGuiScale.Line(1));
             if (shownThreshold is double shown && HeightOf(shown) is float y)
             {
                 var lineColor = grabbed ? ImGuiPalette.White : ImGuiPalette.Grey0xCC;
-                for (var x = min.X; x < max.X; x += 8)
-                    draw.AddLine(new Vector2(x, y), new Vector2(Math.Min(x + 4, max.X), y), lineColor);
+                var dash = ImGuiScale.Px(4);
+                for (var x = min.X; x < max.X; x += 2 * dash)
+                    draw.AddLine(new Vector2(x, y), new Vector2(Math.Min(x + dash, max.X), y), lineColor, ImGuiScale.Line(1));
                 if (draggingThreshold)
                 {
                     var framePad = ImGui.GetStyle().FramePadding;
@@ -375,7 +377,7 @@ namespace OpenEphys.EphysVisualization.Design
             PixelRect.Outline(draw, min, max, ImGuiWaveformPanel.ColGraticule, ImGuiWaveformPanel.GraticuleWeight);
 
             var text = ImGuiPalette.Grey0x99;
-            var pad = new Vector2(4, 2);
+            var pad = new Vector2(ImGuiScale.Px(4), ImGuiScale.Px(2));
             var count = $"{EventCount(channel)} events";
             draw.AddText(min + pad, text, count);
             var rate = $"{PlotText.Significant(EventRate(channel), 2)} Hz";

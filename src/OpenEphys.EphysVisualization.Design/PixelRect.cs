@@ -20,7 +20,7 @@ namespace OpenEphys.EphysVisualization.Design
         /// Outlines the rectangle from <paramref name="min"/> to <paramref name="max"/>, inside it, with lines
         /// <paramref name="weight"/> pixels wide.
         /// </summary>
-        public static void Outline(ImDrawListPtr draw, Vector2 min, Vector2 max, uint color, float weight = 1)
+        public static void Outline(ImDrawListPtr draw, Vector2 min, Vector2 max, uint color, float weight)
         {
             var l = MathF.Floor(min.X);
             var r = MathF.Floor(max.X);

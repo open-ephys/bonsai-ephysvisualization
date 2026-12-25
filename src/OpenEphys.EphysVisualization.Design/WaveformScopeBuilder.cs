@@ -45,10 +45,10 @@ namespace OpenEphys.EphysVisualization.Design
         public double RangeHeatmap { get; set; } = 250;
 
         /// <summary>
-        /// Gets or sets the height in pixels of one channel's row.
+        /// Gets or sets the height of one channel's row, in pixels at 100% display scaling.
         /// </summary>
         [DefaultValue(20f)]
-        [Description("The height in pixels of one channel's row.")]
+        [Description("The height of one channel's row, in pixels at 100% display scaling.")]
         public float ChannelHeight { get; set; } = 20;
 
         /// <summary>

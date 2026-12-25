@@ -448,8 +448,8 @@ namespace OpenEphys.EphysVisualization.Design
                 var slots = (int)Math.Ceiling(layout.Slot(layout.LastRow - 1) + 1);
                 var first = Math.Max(0, (int)Math.Floor(layout.SlotAt(box.Min.Y)));
                 var last = Math.Min(slots - 1, (int)Math.Floor(layout.SlotAt(box.Max.Y - 1)));
-                ChannelHeight = Math.Min(layout.Bottom - layout.Top, MathF.Floor(visibleHeight / (last - first + 1)));
-                pendingScroll = first * ChannelHeight;
+                RowHeight = Math.Min(layout.Bottom - layout.Top, MathF.Floor(visibleHeight / (last - first + 1)));
+                pendingScroll = first * RowHeight;
             }
         }
 
@@ -465,7 +465,7 @@ namespace OpenEphys.EphysVisualization.Design
             LongestTimebase();
             if (!FitChannels)
             {
-                ChannelHeight = FitHeight;
+                RowHeight = FitHeight;
                 pendingScroll = 0;
             }
             amplitudeView.Row = -1;
@@ -479,11 +479,11 @@ namespace OpenEphys.EphysVisualization.Design
         float RowFraction(in RowLayout layout, float y) =>
             (layout.RowTop(expandedRow) + layout.RowHeight / 2 - y) / layout.RowHeight;
 
-        // How far a drag has gone along one axis past the drag threshold.
+        // How far a drag has gone along one axis past the drag threshold, in pixels at 100% scale.
         static float Beyond(float distance)
         {
             var threshold = ImGui.GetIO().MouseDragThreshold;
-            return Math.Sign(distance) * Math.Max(0, Math.Abs(distance) - threshold);
+            return Math.Sign(distance) * Math.Max(0, Math.Abs(distance) - threshold) / ImGuiScale.Factor;
         }
 
         void SetChannelHeight(float height, float baseHeight, float pivot, float baseScroll, in RowLayout layout)
@@ -492,8 +492,8 @@ namespace OpenEphys.EphysVisualization.Design
             if (height == baseHeight)
                 return;
 
-            ChannelHeight = Math.Min(layout.Bottom - layout.Top, height);
-            ImGui.SetScrollY(baseScroll + pivot * (ChannelHeight - baseHeight));
+            ChannelHeight = Math.Min((layout.Bottom - layout.Top) / ImGuiScale.Factor, height);
+            ImGui.SetScrollY(baseScroll + pivot * (RowHeight - ImGuiScale.Px(baseHeight)));
         }
 
         void StepTimebase(int direction, float x)
@@ -605,7 +605,7 @@ namespace OpenEphys.EphysVisualization.Design
             if (SingleChannel)
                 return;
 
-            var height = ChannelHeight;
+            var height = RowHeight;
             var rowTop = SlotOf(expandedRow) * height;
             if (rowTop < collapsedScroll)
                 collapsedScroll = rowTop;

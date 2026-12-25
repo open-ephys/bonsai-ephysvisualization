@@ -255,15 +255,15 @@ namespace OpenEphys.EphysVisualization.Design
         /// Pixel width reserved for the depth-ruler column on the left of the minimap and on
         /// both sides of the zoomed view.
         /// </summary>
-        const float RulerColumnWidthPx = 68f;
+        static float RulerColumnWidthPx => ImGuiScale.Px(68f);
 
         /// <summary>
         /// Pixel padding applied above and below the contact area inside the minimap panel.
         /// </summary>
-        const float MinimapPaddingPx = 8f;
+        static float MinimapPaddingPx => ImGuiScale.Px(8f);
 
-        const float MajorTickSpacingPx = 60f;
-        const float MinorTickSpacingPx = 8f;
+        static float MajorTickSpacingPx => ImGuiScale.Px(60f);
+        static float MinorTickSpacingPx => ImGuiScale.Px(8f);
 
         /// <summary>
         /// The share of the space between minor grid lines that is left blank, between the crosses where they meet.
@@ -320,10 +320,10 @@ namespace OpenEphys.EphysVisualization.Design
         static readonly uint  ColBlockedOutline   = ImGuiPalette.Grey0x77;
         static readonly uint  ColContactSelBorder = ImGuiPalette.Yellow;
         static readonly uint  ColContactInspectBorder = ImGuiPalette.Grey0x99;
-        const float ContactSelBorderWidth = 2f;
+        static float ContactSelBorderWidth => ImGuiScale.Line(2f);
         static readonly uint  ColContour          = ImGuiPalette.Grey0x80;
-        const float ContourWidthMinimap = 1f;
-        const float ContourWidthZoomed  = 2f;
+        static float ContourWidthMinimap => ImGuiScale.Line(1f);
+        static float ContourWidthZoomed  => ImGuiScale.Line(2f);
         static readonly uint ColZoomBoxFill = ImGuiPalette.WithAlpha(ImGuiPalette.Yellow, 0x22);
         static readonly uint  ColZoomBoxBorder    = ImGuiPalette.Yellow;
         static readonly uint  ColRulerAxis        = ImGuiPalette.Grey0x55;
@@ -331,17 +331,17 @@ namespace OpenEphys.EphysVisualization.Design
         static readonly uint  ColRulerLabel       = ImGuiPalette.Grey0x99;
         static readonly uint  ColGridMajor        = ImGuiPalette.Grey0x55;
         static readonly uint  ColGridMinor        = ImGuiPalette.Grey0x30;
-        const float RulerMajorTickLen   = 6f;
+        static float RulerMajorTickLen   => ImGuiScale.Px(6f);
         static readonly uint  ColDragSelect       = ImGuiPalette.Yellow;
         static readonly uint  ColDragDeselect     = ImGuiPalette.Red;
         static readonly uint  ColBottomInfoText   = ImGuiPalette.White;
         static readonly uint  ColCrosshair        = ImGuiPalette.WithAlpha(ImGuiPalette.White, 0xC0);
-        const float GridMarginHPx       = 60f;
-        const float GridMarginVPx       = 60f;
-        const float GridLabelInsetPx    = 8f;
-        const float GridLabelGapPx      = 5f;
-        const float LegendPadPx         = 5f;
-        const float LegendGapPx         = 15f;
+        static float GridMarginHPx       => ImGuiScale.Px(60f);
+        static float GridMarginVPx       => ImGuiScale.Px(60f);
+        static float GridLabelInsetPx    => ImGuiScale.Px(8f);
+        static float GridLabelGapPx      => ImGuiScale.Px(5f);
+        static float LegendPadPx         => ImGuiScale.Px(5f);
+        static float LegendGapPx         => ImGuiScale.Px(15f);
         static readonly uint ColContourFill = ImGuiPalette.WithAlpha(ImGuiPalette.Black, 0xBB);
 
         /// <summary>
@@ -436,12 +436,12 @@ namespace OpenEphys.EphysVisualization.Design
         /// </param>
         public float MinimapWidth(float height, float availableWidth)
         {
-            if (contacts.Count == 0) return RulerColumnWidthPx + 24f;
+            if (contacts.Count == 0) return RulerColumnWidthPx + ImGuiScale.Px(24);
             float probeH = probeYMax - probeYMin;
             float probeW = probeXMax - probeXMin;
             float mmH = height - MinimapPaddingPx * 2f;
             float scale = mmH > 0 ? mmH / probeH : 0.01f;
-            float contactW = Math.Max(24f, probeW * scale + 8f);
+            float contactW = Math.Max(ImGuiScale.Px(24), probeW * scale + ImGuiScale.Px(8));
             return RulerColumnWidthPx + Math.Min(contactW * 1.33f, availableWidth * 0.24f);
         }
 
@@ -523,7 +523,7 @@ namespace OpenEphys.EphysVisualization.Design
             // probeYMin/Max already include contact half-extents, so no adjustment needed here.
             float rulerTop = viewTop + (mmYMax - probeYMax) * scale;
             float rulerBot = viewTop + (mmYMax - probeYMin) * scale;
-            DrawDepthRuler(dl, contactLeft - 2f, rulerTop, rulerBot, probeYMin, probeYMax, units);
+            DrawDepthRuler(dl, contactLeft - ImGuiScale.Px(2), rulerTop, rulerBot, probeYMin, probeYMax, units);
 
             if (probeGroup != null)
                 foreach (var probe in probeGroup.Probes)
@@ -547,7 +547,8 @@ namespace OpenEphys.EphysVisualization.Design
             float boxLeft  = Clamp(contactLeft + (scrollX - xHalf - mmXMin) * scale, contactLeft, contactLeft + rendW);
             float boxRight = Clamp(contactLeft + (scrollX + xHalf - mmXMin) * scale, contactLeft, contactLeft + rendW);
             PixelRect.Fill(dl, new Vector2(boxLeft, boxTop), new Vector2(boxRight, boxBot), ColZoomBoxFill);
-            PixelRect.Outline(dl, new Vector2(boxLeft, boxTop), new Vector2(boxRight, boxBot), ColZoomBoxBorder);
+            PixelRect.Outline(dl, new Vector2(boxLeft, boxTop), new Vector2(boxRight, boxBot), ColZoomBoxBorder,
+                ImGuiScale.Line(1));
 
             ImGui.SetCursorScreenPos(new Vector2(contactLeft, viewTop));
             ImGui.InvisibleButton("##minimapbtn", new Vector2(Math.Max(1f, rendW), Math.Max(1f, mmH)));
@@ -656,6 +657,9 @@ namespace OpenEphys.EphysVisualization.Design
                     DrawContour(dl, probe, viewLeft, viewBot, xLow, yLow, scaleXY, ContourWidthZoomed);
                 }
 
+            var minSize = ImGuiScale.Px(2);
+            var outset = ImGuiScale.Line(1);
+            var borderWidth = ContactSelBorderWidth;
             for (int i = 0; i < contacts.Count; i++)
             {
                 var c = contacts[i];
@@ -664,8 +668,8 @@ namespace OpenEphys.EphysVisualization.Design
                 if (c.Position.X + c.Size.X / 2f < xLow ||
                     c.Position.X - c.Size.X / 2f > xLow + effectiveXWindow) continue;
 
-                float rendEW = Math.Max(2f, c.Size.X * scaleXY);
-                float rendEH = Math.Max(2f, c.Size.Y * scaleXY);
+                float rendEW = Math.Max(minSize, c.Size.X * scaleXY);
+                float rendEH = Math.Max(minSize, c.Size.Y * scaleXY);
                 float sx = viewLeft + (c.Position.X - xLow) * scaleXY - rendEW / 2f;
                 float sy = viewBot  - (c.Position.Y - yLow) * scaleXY - rendEH / 2f;
                 var rMin = new Vector2(sx, sy);
@@ -678,14 +682,14 @@ namespace OpenEphys.EphysVisualization.Design
 
                 var outline = OutlineColor(i);
                 if (outline != 0)
-                    dl.AddRect(new Vector2(sx - 1, sy - 1), new Vector2(sx + rendEW + 1, sy + rendEH + 1),
-                        outline, 0f, ContactSelBorderWidth);
+                    dl.AddRect(rMin - new Vector2(outset), rMax + new Vector2(outset),
+                        outline, 0f, borderWidth);
                 else if (selected[i])
-                    dl.AddRect(new Vector2(sx - 1, sy - 1), new Vector2(sx + rendEW + 1, sy + rendEH + 1),
-                        SelectedOutlineColor, 0f, ContactSelBorderWidth);
+                    dl.AddRect(rMin - new Vector2(outset), rMax + new Vector2(outset),
+                        SelectedOutlineColor, 0f, borderWidth);
                 else if (inspected[i])
-                    dl.AddRect(new Vector2(sx - 1, sy - 1), new Vector2(sx + rendEW + 1, sy + rendEH + 1),
-                        ColContactInspectBorder, 0f, ContactSelBorderWidth);
+                    dl.AddRect(rMin - new Vector2(outset), rMax + new Vector2(outset),
+                        ColContactInspectBorder, 0f, borderWidth);
             }
 
             var mp = ImGui.GetMousePos();
@@ -758,8 +762,8 @@ namespace OpenEphys.EphysVisualization.Design
             ruler.Draw(dl, viewLeft, viewBot, xLow, yLow, scaleXY);
             if (ruler.Placing && inCanvas)
             {
-                dl.AddLine(new Vector2(mp.X, gridTop), new Vector2(mp.X, gridBot), ColCrosshair);
-                dl.AddLine(new Vector2(gridLeft, mp.Y), new Vector2(gridRight, mp.Y), ColCrosshair);
+                dl.AddLine(new Vector2(mp.X, gridTop), new Vector2(mp.X, gridBot), ColCrosshair, ImGuiScale.Line(1));
+                dl.AddLine(new Vector2(gridLeft, mp.Y), new Vector2(gridRight, mp.Y), ColCrosshair, ImGuiScale.Line(1));
             }
 
             ImGui.SetCursorScreenPos(fullTop);
@@ -946,7 +950,7 @@ namespace OpenEphys.EphysVisualization.Design
             if (zoomBox.Current(canvasMin, canvasMax) is { } box && (box.Wide || box.Tall))
             {
                 PixelRect.Fill(dl, box.Min, box.Max, ImGuiWaveformPanel.ColZoomBoxFill);
-                PixelRect.Outline(dl, box.Min, box.Max, ImGuiWaveformPanel.ColZoomBox);
+                PixelRect.Outline(dl, box.Min, box.Max, ImGuiWaveformPanel.ColZoomBox, ImGuiScale.Line(1));
             }
 
             if (!zoomBox.Released(canvasMin, canvasMax, out var end))
@@ -1052,7 +1056,7 @@ namespace OpenEphys.EphysVisualization.Design
                 AccumulateSelection(inspected, preDragInspected, false,
                     minX, maxX, minY, maxY, additive, deselect);
 
-                PixelRect.Outline(dl, box.Min, box.Max, deselect ? ColDragDeselect : ColDragSelect);
+                PixelRect.Outline(dl, box.Min, box.Max, deselect ? ColDragDeselect : ColDragSelect, ImGuiScale.Line(1));
             }
 
             if (selectBox.Released(canvasMin, canvasMax, out var end))
@@ -1161,16 +1165,17 @@ namespace OpenEphys.EphysVisualization.Design
 
             float pxPerUnit = pxH / range;
 
-            dl.AddLine(new Vector2(rightX, viewTop), new Vector2(rightX, viewBot), ColRulerAxis);
+            dl.AddLine(new Vector2(rightX, viewTop), new Vector2(rightX, viewBot), ColRulerAxis, ImGuiScale.Line(1));
 
             var (major, _) = TickIntervals(pxPerUnit, withMinor: false);
             foreach (var y in TickPositions(yMin, yMax, major))
             {
                 float sy = viewBot - (y - yMin) * pxPerUnit;
-                dl.AddLine(new Vector2(rightX - RulerMajorTickLen, sy), new Vector2(rightX, sy), ColRulerMajorTick);
+                dl.AddLine(new Vector2(rightX - RulerMajorTickLen, sy), new Vector2(rightX, sy), ColRulerMajorTick,
+                    ImGuiScale.Line(1));
                 string lbl = FormatInterval(y, major, units);
                 var tsz = ImGui.CalcTextSize(lbl);
-                dl.AddText(new Vector2(rightX - 8f - tsz.X, sy - tsz.Y / 2f), ColRulerLabel, lbl);
+                dl.AddText(new Vector2(rightX - ImGuiScale.Px(8) - tsz.X, sy - tsz.Y / 2f), ColRulerLabel, lbl);
             }
         }
 
@@ -1201,14 +1206,14 @@ namespace OpenEphys.EphysVisualization.Design
             {
                 float sy = viewBot - (y - yLow) * scaleXY;
                 if (sy < lineTop - 1f || sy > lineBot + 1f) continue;
-                dl.AddLine(new Vector2(lineLeft, sy), new Vector2(lineRight, sy), ColGridMajor);
+                dl.AddLine(new Vector2(lineLeft, sy), new Vector2(lineRight, sy), ColGridMajor, ImGuiScale.Line(1));
             }
 
             foreach (var x in TickPositions(xMinV, xMaxV, major))
             {
                 float sx = viewLeft + (x - xLow) * scaleXY;
                 if (sx < lineLeft - 1f || sx > lineRight + 1f) continue;
-                dl.AddLine(new Vector2(sx, lineTop), new Vector2(sx, lineBot), ColGridMajor);
+                dl.AddLine(new Vector2(sx, lineTop), new Vector2(sx, lineBot), ColGridMajor, ImGuiScale.Line(1));
             }
         }
 
@@ -1229,12 +1234,12 @@ namespace OpenEphys.EphysVisualization.Design
             foreach (var sy in rows)
             {
                 if (sy >= top - 1f && sy <= bottom + 1f)
-                    dl.AddLine(new Vector2(left, sy), new Vector2(right, sy), ColGridMinor);
+                    dl.AddLine(new Vector2(left, sy), new Vector2(right, sy), ColGridMinor, ImGuiScale.Line(1));
             }
             foreach (var sx in columns)
             {
                 if (sx >= left - 1f && sx <= right + 1f)
-                    dl.AddLine(new Vector2(sx, top), new Vector2(sx, bottom), ColGridMinor);
+                    dl.AddLine(new Vector2(sx, top), new Vector2(sx, bottom), ColGridMinor, ImGuiScale.Line(1));
             }
 
             // NB: rows run up the screen as the probe's y grows, so the bar after each row is above it.
@@ -1453,16 +1458,16 @@ namespace OpenEphys.EphysVisualization.Design
 
         static void DrawDottedHLine(ImDrawListPtr dl, float x0, float x1, float y, uint col)
         {
-            const float dash = 3f, gap = 3f;
+            float dash = ImGuiScale.Px(3), gap = dash;
             for (float x = x0; x < x1; x += dash + gap)
-                dl.AddLine(new Vector2(x, y), new Vector2(x + dash < x1 ? x + dash : x1, y), col, 1f);
+                dl.AddLine(new Vector2(x, y), new Vector2(x + dash < x1 ? x + dash : x1, y), col, ImGuiScale.Line(1));
         }
 
         static void DrawDottedVLine(ImDrawListPtr dl, float x, float y0, float y1, uint col)
         {
-            const float dash = 3f, gap = 3f;
+            float dash = ImGuiScale.Px(3), gap = dash;
             for (float y = y0; y < y1; y += dash + gap)
-                dl.AddLine(new Vector2(x, y), new Vector2(x, y + dash < y1 ? y + dash : y1), col, 1f);
+                dl.AddLine(new Vector2(x, y), new Vector2(x, y + dash < y1 ? y + dash : y1), col, ImGuiScale.Line(1));
         }
 
         static void DrawDottedRect(ImDrawListPtr dl, Vector2 min, Vector2 max, uint col)

@@ -228,8 +228,8 @@ namespace OpenEphys.EphysVisualization.Design
             expandedRow = -1;
             if (expandedLane >= 0)
                 expandedLane = rows.Select(LaneOf).Distinct().Count() == 1 ? LaneOf(rows[0]) : -1;
-            ChannelHeight = Math.Min(visibleHeight, MathF.Floor(visibleHeight / (end - first)));
-            pendingScroll = first * ChannelHeight;
+            RowHeight = Math.Min(visibleHeight, MathF.Floor(visibleHeight / (end - first)));
+            pendingScroll = first * RowHeight;
         }
 
         /// <summary>
@@ -511,12 +511,13 @@ namespace OpenEphys.EphysVisualization.Design
         }
 
         /// <summary>
-        /// Height in pixels of one channel's row, which may be a fraction of a pixel, exactly the fit height while
-        /// fitting and never less than it. Setting it stops fitting.
+        /// Height of one channel's row in pixels at 100% scale, as the settings keep it and the control strip shows
+        /// it, so that a row is as tall to the eye on any display. Never less than the fit height, and exactly it while
+        /// fitting. Setting it stops fitting.
         /// </summary>
         public float ChannelHeight
         {
-            get => FitChannels ? FitHeight : Math.Max(settings.ChannelHeight, FitHeight);
+            get => AtFitHeight ? FitHeight / ImGuiScale.Factor : settings.ChannelHeight;
             set
             {
                 settings.ChannelHeight = value;
@@ -525,8 +526,19 @@ namespace OpenEphys.EphysVisualization.Design
         }
 
         /// <summary>
-        /// The channel height at which every channel just fills the plot's visible height, as far as the smallest
-        /// height allows. Rows any shorter would leave part of the plot unused.
+        /// <see cref="ChannelHeight"/> in pixels as drawn, which may be a fraction of a pixel.
+        /// </summary>
+        float RowHeight
+        {
+            get => AtFitHeight ? FitHeight : ImGuiScale.Px(settings.ChannelHeight);
+            set => ChannelHeight = value / ImGuiScale.Factor;
+        }
+
+        bool AtFitHeight => FitChannels || ImGuiScale.Px(settings.ChannelHeight) < FitHeight;
+
+        /// <summary>
+        /// The row height, in pixels as drawn, at which every channel just fills the plot's visible height, as far as
+        /// the smallest height allows. Rows any shorter would leave part of the plot unused.
         /// </summary>
         /// <remarks>
         /// Positioned rows may fit below the smallest height, since a probe whose electrodes share depths can need

@@ -17,12 +17,12 @@ namespace OpenEphys.EphysVisualization.Design
         public static readonly uint Color = ImGuiPalette.White;
 
         const int MaxCursors = 4;
-        const float LineWeight = 1;
-        const float Dot = 2f;
-        const float GrabDistance = 4f;
-        const float MarkerRadius = 3f;
-        const float LabelGap = 4f;
-        const float Arrow = 8f;
+        static float LineWeight => ImGuiScale.Line(1);
+        static float Dot => ImGuiScale.Line(2f);
+        static float GrabDistance => ImGuiScale.Px(4f);
+        static float MarkerRadius => ImGuiScale.Px(3f);
+        static float LabelGap => ImGuiScale.Px(4f);
+        static float Arrow => ImGuiScale.Px(8f);
 
         readonly List<long> positions = new(MaxCursors);
         int reference;
@@ -404,7 +404,7 @@ namespace OpenEphys.EphysVisualization.Design
                     draw.AddRectFilled(corner - pad, corner + size + pad, ImGui.GetColorU32(ImGuiCol.ButtonHovered));
                 else if (i == reference)
                     draw.AddRectFilled(corner - pad, corner + size + pad, Color);
-                draw.AddRect(corner - pad, corner + size + pad, Color);
+                draw.AddRect(corner - pad, corner + size + pad, Color, 0f, LineWeight);
                 draw.AddText(corner, i == reference && i != hovered ? ImGuiPalette.Black : Color, text);
             }
         }

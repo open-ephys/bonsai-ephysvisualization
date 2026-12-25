@@ -15,37 +15,37 @@ namespace OpenEphys.EphysVisualization.Design
         /// Width the pause button is given where there is room for it, and the least it will be squeezed
         /// to where there is not. It is not a parameter and is sized to say so.
         /// </summary>
-        const float PauseWidth = 200f;
-        const float MinPauseWidth = 60f;
+        static float PauseWidth => ImGuiScale.Px(200f);
+        static float MinPauseWidth => ImGuiScale.Px(60f);
 
         /// <summary>
         /// Space either side of the rule separating pause from the parameters.
         /// </summary>
-        const float RuleGap = 30f;
+        static float RuleGap => ImGuiScale.Px(30f);
 
         /// <summary>
         /// Space between one column's controls and the next, and between one row and the next.
         /// </summary>
-        const float ColumnGap = 20f;
-        const float RowGap = 8f;
+        static float ColumnGap => ImGuiScale.Px(20f);
+        static float RowGap => ImGuiScale.Px(8f);
 
         /// <summary>
         /// Space between the controls and the left and right edges of the strip.
         /// </summary>
-        const float EdgeMargin = 20f;
+        static float EdgeMargin => ImGuiScale.Px(20f);
 
         /// <summary>
         /// Left inset of the collapse toggle and the strip's title, which sit closer to the edge than
         /// the controls do.
         /// </summary>
-        const float HeaderInset = 6f;
+        static float HeaderInset => ImGuiScale.Px(6f);
 
         /// <summary>
         /// Space above and below everything, inside whatever frame the owner draws. A collapsed strip
         /// is meant to take almost no room, so it keeps only enough to clear the toggle.
         /// </summary>
-        const float VerticalMargin = 6f;
-        const float CollapsedMargin = 1f;
+        static float VerticalMargin => ImGuiScale.Px(6f);
+        static float CollapsedMargin => ImGuiScale.Px(1f);
 
         const string RecordTooltip = "How much recent signal is kept for scrolling back through while paused.";
 
@@ -99,7 +99,7 @@ namespace OpenEphys.EphysVisualization.Design
             for (int i = 0; i < columns.Count; i++)
             {
                 labels[i] = columns[i].Label;
-                widths[i] = Math.Max(columns[i].Width, ImGui.CalcTextSize(labels[i]).X);
+                widths[i] = Math.Max(ImGuiScale.Px(columns[i].Width), ImGui.CalcTextSize(labels[i]).X);
                 widest = Math.Max(widest, widths[i]);
             }
 
